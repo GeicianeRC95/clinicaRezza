@@ -1,4 +1,4 @@
-package medic.help;
+package clinicarezza;
 
 public class main {
 }
