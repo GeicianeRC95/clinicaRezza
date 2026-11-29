@@ -1,4 +1,4 @@
 package clinicarezza;
 
-public class consulta {
+public class Main {
 }

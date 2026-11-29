@@ -1,11 +1,11 @@
 package clinicarezza;
 
-public abstract class profissional extends pessoa {
+public abstract class Profissional extends Pessoa {
 
     private String matricula;
     private String turno;
 
-    public profissional(int id, String nome, String cpf, String telefone,
+    public Profissional(int id, String nome, String cpf, String telefone,
                         String matricula, String turno) {
 
         super(id, nome, cpf, telefone);

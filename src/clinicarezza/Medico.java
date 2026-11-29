@@ -1,6 +1,6 @@
 package clinicarezza;
 
-public class medico extends profissional {
+public class Medico extends Profissional {
     private String crm;
     private String especialidade;
 
