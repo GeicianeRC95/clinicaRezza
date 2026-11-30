@@ -7,6 +7,14 @@ public class Prontuario {
 	private String diagnostico;
 	private String prescricao;
 	
+	public Prontuario(int id, Atendimento atendimento, String sintomas, String diagnostico, String prescricao) {
+		this.id=id;
+		this.atendimento=atendimento;
+		this.sintomas=sintomas;
+		this.diagnostico=diagnostico;
+		this.prescricao=prescricao;
+	
+	}
 	
 	public int getId() {
 		return id;
@@ -16,7 +24,7 @@ public class Prontuario {
 		return atendimento;
 	}
 	
-	public String sintomas() {
+	public String getSintomas() {
 		return sintomas;
 	}
 	
@@ -41,6 +49,13 @@ public class Prontuario {
 	}
 	
 	public void exibirProntuario() {
+		System.out.println("----------PRONTUARIO --------");
+		System.out.println("ID: " + this.id);
+		System.out.println("DATA/HORA ATENDIMENTO: " + atendimento.getDataHoraRealizacao());
+		System.out.println("SINTOMAS: " + sintomas);
+		System.out.println("DIAGNOSTICO: " + diagnostico);
+		System.out.println("PRESCRICAO: " + prescricao);
+		
 		
 	}
 	
