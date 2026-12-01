@@ -1,4 +1,4 @@
-package clinicarezza;
+package ClinicaRezza;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package clinicarezza;
+package ClinicaRezza;
 
 public class Especialidade {
 }
