@@ -8,6 +8,12 @@ public class Atendimento {
 	private LocalDateTime dataHoraRealizacao;
 	private String observacao;
 	
+	public Atendimento(int id, Consulta consulta, LocalDateTime dataHoraRealizacao, String observacao) {
+		this.id=id;
+		this.consulta=consulta;
+		this.dataHoraRealizacao=dataHoraRealizacao;
+		this.observacao=observacao;
+	}
 	
 	public int getId() {
 		return id;
@@ -30,12 +36,10 @@ public class Atendimento {
 	}
 	
 	public void finalizarAtendimento() {
-		
+		this.consulta.setStatus(StatusConsulta.REALIZADA);
 	}
 	
 	
 	
-	
-
 }
 
