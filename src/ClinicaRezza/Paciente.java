@@ -11,7 +11,7 @@ public class Paciente extends Pessoa {
     public Paciente(int id, String nome, String cpf, String telefone,
                     String dataNascimento) {
 
-        super(id, nome, cpf, telefone, dataNascimento);
+        super(id, nome, cpf, telefone);
         this.dataNascimento = dataNascimento;
         this.historico = new ArrayList<>();
     }

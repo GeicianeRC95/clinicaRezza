@@ -34,6 +34,7 @@ public abstract class Pessoa {
     }
 
     public void setCpf(String cpf) {
+
         this.cpf = cpf;
     }
 
@@ -42,14 +43,8 @@ public abstract class Pessoa {
     }
 
     public void setTelefone(String telefone) {
-        this.telefone = telefone;
-    }
-    public String getDataNascimento() {
-        return dataNascimento;
-    }
 
-    public void setDataNascimento(String dataNascimento) {
-        this.dataNascimento = dataNascimento;
+        this.telefone = telefone;
     }
 
     public void exibirDados() {
