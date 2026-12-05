@@ -1,4 +1,4 @@
-package clinicarezza;
+package ClinicaRezza;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,6 +19,10 @@ public class Paciente extends Pessoa {
     }
 
     public void consultarHistorico() {
+        if (historico.isEmpty()) {
+            System.out.println("Paciente não possui histórico em prontuário.");
+            return;
+        }
         for (Prontuario prontuario : historico) {
             prontuario.exibirProntuario();
         }

@@ -1,4 +1,4 @@
-package clinicarezza;
+package ClinicaRezza;
 
 import java.time.LocalDateTime;
 
