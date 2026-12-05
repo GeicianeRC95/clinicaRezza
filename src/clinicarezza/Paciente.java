@@ -5,23 +5,13 @@ import java.util.List;
 
 public class Paciente extends Pessoa {
 
-    private String dataNascimento;
     private List<Prontuario> historico;
 
     public Paciente(int id, String nome, String cpf, String telefone,
                     String dataNascimento) {
 
-        super(id, nome, cpf, telefone);
-        this.dataNascimento = dataNascimento;
+        super(id, nome, cpf, telefone, dataNascimento);
         this.historico = new ArrayList<>();
-    }
-
-    public String getDataNascimento() {
-        return dataNascimento;
-    }
-
-    public void setDataNascimento(String dataNascimento) {
-        this.dataNascimento = dataNascimento;
     }
 
     public void adicionarProntuario(Prontuario prontuario) {
