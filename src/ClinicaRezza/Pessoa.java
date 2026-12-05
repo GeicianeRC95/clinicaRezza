@@ -6,25 +6,26 @@ public abstract class Pessoa {
     private String nome;
     private String cpf;
     private String telefone;
-    private String dataNascimento;
 
-    public Pessoa(int id, String nome, String cpf, String telefone, String dataNascimento) {
+    public Pessoa(int id, String nome, String cpf, String telefone) {
         this.id = id;
         this.nome = nome;
         this.cpf = cpf;
         this.telefone = telefone;
-        this.dataNascimento = dataNascimento;
     }
 
     public int getId() {
+
         return id;
     }
 
     public String getNome() {
+
         return nome;
     }
 
     public void setNome(String nome) {
+
         this.nome = nome;
     }
 
@@ -56,6 +57,6 @@ public abstract class Pessoa {
         System.out.println("Nome: " + nome);
         System.out.println("CPF: " + cpf);
         System.out.println("Telefone: " + telefone);
-        System.out.println("Data de nascimento: " + dataNascimento);
+
     }
 }
