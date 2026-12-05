@@ -1,4 +1,4 @@
-package ClinicaRezza;
+package clinicarezza;
 
 public class Prontuario {
 	private int id;

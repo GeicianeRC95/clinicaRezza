@@ -1,10 +1,10 @@
-package ClinicaRezza;
+package clinicarezza;
 
 public class Medico extends Profissional {
     private String crm;
     private String especialidade;
 
-    public Medico(int id, String nome, String cpf, String telefone, String matricula, String turno, String crm, String especialidade) {
+    public medico(int id, String nome, String cpf, String telefone, String matricula, String turno, String crm, String especialidade) {
         super(id, nome, cpf, telefone, matricula, turno);
         this.crm = crm;
         this.especialidade = especialidade;

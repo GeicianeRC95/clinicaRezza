@@ -1,4 +1,4 @@
-package ClinicaRezza;
+package clinicarezza;
 
 public class Enfermeiro extends Profissional {
     private String coren;

@@ -1,4 +1,4 @@
-package ClinicaRezza;
+package clinicarezza;
 
 public abstract class Profissional extends Pessoa {
 
