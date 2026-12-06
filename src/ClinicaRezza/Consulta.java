@@ -42,7 +42,7 @@ public class Consulta {
 	}
 	
 	public boolean cancelar() {
-		if(this.status!=StatusConsulta.CANCELADA) {
+		if(this.status==StatusConsulta.AGENDADA) {
 		this.status=StatusConsulta.CANCELADA;
 		return true;
 		}else {
