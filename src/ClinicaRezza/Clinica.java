@@ -1,5 +1,6 @@
 package ClinicaRezza;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -106,4 +107,153 @@ public class Clinica {
     // - remarcarConsulta(int idConsulta, LocalDateTime novaDataHora): boolean
     // - registrarAtendimento(int idConsulta, String obs, int idPront, String sint, String diag, String presc): void
     // - listarConsultas(): void
+     public boolean agendarConsulta(Consulta consulta) {
+    	 if (consulta == null) {
+    		System.out.println("Erro, consulta inválida"); 
+    		return false;
+    	 }
+    	 
+    	 for (Consulta consultando : consultas) {
+    		 if (consultando.getId() == consulta.getId()) {
+    			 System.out.println("Erro, essa consulta ja existe");
+    			 return false;
+    		 }	 
+    	 }
+    	 
+    	 //primeiro verifica se o que esta dentro da list consultas está com Status AGENDADA
+    	 //depois verificas se a data e hora passada nos parâmentros é igual ao horario encontrado dentro da List
+    	 //se as duas informações forem verdadeiras o cod verifica se é mesmo paciente ou o mesmo profissional
+    	 for (Consulta consultando : consultas) {
+    		 if (consultando.getStatus() == StatusConsulta.AGENDADA && consultando.getDataHora().isEqual(consulta.getDataHora())
+    				 && (consultando.getProfissional().getId()==consulta.getProfissional().getId()
+    				 || consultando.getPaciente().getId()==consulta.getPaciente().getId())) {
+    			 System.out.println("Ja existe uma consulta nesse horario. Agende outro horario.");
+    			 return false;
+    		 }	 
+    	 }
+    	 
+    	 
+    	 
+    	 consultas.add(consulta);
+    	 System.out.println("Consulta agendada com sucesso!");
+    	 return true;
+    
+     }
+     
+     public boolean cancelarConsulta (int idConsulta) {
+    	 if (idConsulta <= 0) {
+    		 System.out.println("Erro, campo vazio");
+    		 return false;
+    	 }
+    	 
+    	 for (Consulta consultando : consultas) {
+    		 if (consultando.getId()==idConsulta) {
+    			 if(consultando.cancelar()) {
+	    			 System.out.println("Consulta cancelada com sucesso");
+	    			 return true;
+    			 }else {
+    				 System.out.println("Essa consulta ja consta cancelada no sistema.");
+    				 return false;
+    			 }
+    		 }
+    		 
+    	 }
+    	
+    	 System.out.println("Erro: consulta não encontrada.");
+    	 return false;
+		
+    	 
+     }
+     
+     public boolean remarcarConsulta (int idConsulta, LocalDateTime novaDataHora) {
+    	 if (idConsulta <= 0 || novaDataHora == null ) {
+    		 System.out.println("Erro, campo vazio");
+    		 return false;
+    	 }
+    	 
+    	 for (Consulta consultando : consultas) {
+    		 if (consultando.getId()==(idConsulta)){
+    			 for (Consulta consultaDiferente : consultas) {
+    				 if (consultaDiferente.getId() != idConsulta
+    					 && consultaDiferente.getStatus() == StatusConsulta.AGENDADA
+    					 && consultaDiferente.getDataHora().isEqual(novaDataHora)
+    					 && (consultaDiferente.getProfissional().getId()==consultando.getProfissional().getId()
+    						 || consultaDiferente.getPaciente().getId()==consultando.getPaciente().getId())) {
+    					     
+    				System.out.println("Erro: já existe uma consulta agendada nesse novo horário.");	 
+    				return false;	 
+    					 
+    				 }
+    			 }
+    			 
+    					 
+        	if (consultando.remarcar(novaDataHora)) {
+        		System.out.println("Consulta remarcada para " + novaDataHora);
+        		return true;
+        		}else {
+        			System.out.println("Não foi possivel remarcar. Essa consulta está cancelada ou ja foi finalizada.");
+        			return false;
+        		}
+        		
+    		 }		
+    	 }
+  
+    	 
+    	 System.out.println("Consulta não encontrada!");
+    	 return false;
+     }
+     
+     
+     
+     
+     public void listarConsultas() {
+    	 if (consultas.isEmpty()) {
+    		System.out.println("Nenhuma consulta encontrada");
+    		return;
+    	 }
+    	 for (Consulta consultando : consultas) {
+    		consultando.exibirDetalhes(); 
+    	 }
+ 
+    	 
+ 	 }
+     
+     public boolean registrarAtendimento(int idConsulta, int idAtendimento, String observacao, 
+             int idProntuario, String sintomas, String diagnostico, String prescricao) {
+
+		for (Consulta consultando : consultas) {
+			if (consultando.getId() == idConsulta) {
+				if (consultando.getStatus() != StatusConsulta.AGENDADA) {
+					System.out.println("Erro: Não é possível atender uma consulta com status " + consultando.getStatus());
+					return false;
+				}
+			
+			// 2. Cria e finaliza o Atendimento (muda o status da consulta para REALIZADA)
+			Atendimento atendimento = new Atendimento(idAtendimento, consultando, LocalDateTime.now(), observacao);
+			atendimento.finalizarAtendimento();
+			
+			// 3. Cria o Prontuário ligado a esse atendimento
+			Prontuario prontuario = new Prontuario(idProntuario, atendimento, sintomas, diagnostico, prescricao);
+			
+			// 4. Salva o Prontuário no histórico do Paciente
+			consultando.getPaciente().adicionarProntuario(prontuario);
+			
+			System.out.println("Atendimento e prontuário registrados com sucesso!");
+			return true;
+			}
+		}
+		
+		System.out.println("Erro: Consulta não encontrada.");
+		return false;
+}
+     
+     
+    
+    
+    
+    
+    
+    
+    
+    
 }

@@ -1,5 +1,6 @@
 package ClinicaRezza;
 
+
 public abstract class Pessoa {
 
     private int id;
