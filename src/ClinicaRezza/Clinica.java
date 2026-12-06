@@ -151,6 +151,9 @@ public class Clinica {
     			 if(consultando.cancelar()) {
 	    			 System.out.println("Consulta cancelada com sucesso");
 	    			 return true;
+    			 }else if (consultando.getStatus()==StatusConsulta.REALIZADA){
+    				 System.out.println("Não é possível cancelar uma consulta realizada.");
+    				 return false;
     			 }else {
     				 System.out.println("Essa consulta ja consta cancelada no sistema.");
     				 return false;
@@ -228,24 +231,24 @@ public class Clinica {
 					return false;
 				}
 			
-			// 2. Cria e finaliza o Atendimento (muda o status da consulta para REALIZADA)
-			Atendimento atendimento = new Atendimento(idAtendimento, consultando, LocalDateTime.now(), observacao);
-			atendimento.finalizarAtendimento();
-			
-			// 3. Cria o Prontuário ligado a esse atendimento
-			Prontuario prontuario = new Prontuario(idProntuario, atendimento, sintomas, diagnostico, prescricao);
-			
-			// 4. Salva o Prontuário no histórico do Paciente
-			consultando.getPaciente().adicionarProntuario(prontuario);
-			
-			System.out.println("Atendimento e prontuário registrados com sucesso!");
-			return true;
+				// 2. Cria e finaliza o Atendimento (muda o status da consulta para REALIZADA)
+				Atendimento atendimento = new Atendimento(idAtendimento, consultando, LocalDateTime.now(), observacao);
+				atendimento.finalizarAtendimento();
+				
+				// 3. Cria o Prontuário ligado a esse atendimento
+				Prontuario prontuario = new Prontuario(idProntuario, atendimento, sintomas, diagnostico, prescricao);
+				
+				// 4. Salva o Prontuário no histórico do Paciente
+				consultando.getPaciente().adicionarProntuario(prontuario);
+				
+				System.out.println("Atendimento e prontuário registrados com sucesso!");
+				return true;
 			}
 		}
 		
 		System.out.println("Erro: Consulta não encontrada.");
 		return false;
-}
+     }
      
      
     
