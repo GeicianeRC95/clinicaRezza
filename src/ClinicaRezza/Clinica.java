@@ -7,7 +7,7 @@ import java.util.List;
 public class Clinica {
     private List<Paciente> pacientes;
     private List<Profissional> profissionais;
-    private List<Consulta> consultas; // Lista que o Maicon vai manipular
+    private List<Consulta> consultas; 
 
     public Clinica() {
         this.pacientes = new ArrayList<>();
@@ -15,10 +15,7 @@ public class Clinica {
         this.consultas = new ArrayList<>();
     }
 
-    // =========================================================================
-    // MÉTODOS DE GESTÃO DE PESSOAS (PARTE DA GEICIANE)
-    // =========================================================================
-
+    
     public void cadastrarPaciente(Paciente paciente) {
         if (paciente == null) {
             System.out.println("Erro: Paciente inválido.");
@@ -70,7 +67,7 @@ public class Clinica {
         }
         System.out.println("\n--- LISTA DE PACIENTES ---");
         for (Paciente p : pacientes) {
-            p.exibirDados(); // Chamada polimórfica
+            p.exibirDados();
         }
     }
 
@@ -81,11 +78,10 @@ public class Clinica {
         }
         System.out.println("\n--- LISTA DE PROFISSIONAIS ---");
         for (Profissional prof : profissionais) {
-            prof.exibirDados(); // Chamada polimórfica (executa o de Medico ou Enfermeiro)
+            prof.exibirDados(); //chamada polimórfica executa o de Medico ou Enfermeiro
         }
     }
 
-    // Getters úteis caso precisem acessar as listas na Main ou em validações
     public List<Paciente> getPacientes() {
         return pacientes;
     }
@@ -98,15 +94,7 @@ public class Clinica {
         return consultas;
     }
 
-    // =========================================================================
-    // MÉTODOS DE FLUXO CLÍNICO (PARTE DO MAICON)
-    // =========================================================================
-    // O Maicon deve colar aqui os métodos:
-    // - agendarConsulta(Consulta consulta): boolean
-    // - cancelarConsulta(int idConsulta): boolean
-    // - remarcarConsulta(int idConsulta, LocalDateTime novaDataHora): boolean
-    // - registrarAtendimento(int idConsulta, String obs, int idPront, String sint, String diag, String presc): void
-    // - listarConsultas(): void
+    
      public boolean agendarConsulta(Consulta consulta) {
     	 if (consulta == null) {
     		System.out.println("Erro, consulta inválida"); 
@@ -231,14 +219,16 @@ public class Clinica {
 					return false;
 				}
 			
-				// 2. Cria e finaliza o Atendimento (muda o status da consulta para REALIZADA)
-				Atendimento atendimento = new Atendimento(idAtendimento, consultando, LocalDateTime.now(), observacao);
+				
+				Atendimento atendimento = new Atendimento(idAtendimento, 
+						consultando, LocalDateTime.now(), observacao);
 				atendimento.finalizarAtendimento();
 				
-				// 3. Cria o Prontuário ligado a esse atendimento
-				Prontuario prontuario = new Prontuario(idProntuario, atendimento, sintomas, diagnostico, prescricao);
 				
-				// 4. Salva o Prontuário no histórico do Paciente
+				Prontuario prontuario = new Prontuario(idProntuario, atendimento, 
+						sintomas, diagnostico, prescricao);
+				
+				
 				consultando.getPaciente().adicionarProntuario(prontuario);
 				
 				System.out.println("Atendimento e prontuário registrados com sucesso!");
