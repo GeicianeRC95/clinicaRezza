@@ -9,7 +9,9 @@ public class Consulta {
 	private LocalDateTime dataHora;
 	private StatusConsulta status;
 	
-	public Consulta(int id, Paciente paciente, Profissional profissional, LocalDateTime dataHora) {
+	public Consulta(int id, Paciente paciente,
+			Profissional profissional,
+			LocalDateTime dataHora) {
 		this.id=id;
 		this.paciente=paciente;
 		this.profissional=profissional;
