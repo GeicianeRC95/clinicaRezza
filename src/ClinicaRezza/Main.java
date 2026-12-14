@@ -10,8 +10,8 @@ public class Main {
         System.out.println("1. CADASTRO DE PACIENTES E PROFISSIONAIS");
         System.out.println("=========================================");
 
-        Paciente p1 = new Paciente(1, "Carlos Eduardo", "111.222.333-44", "(62) 99111-2222", "15/03/1992");
-        Paciente p2 = new Paciente(2, "Mariana Silva", "555.666.777-88", "(62) 99333-4444", "22/08/1988");
+        Paciente p1 = new Paciente(1, "Tereza Ribeiro", "006.507.201-48", "(62) 99263-9937", "19/12/1951");
+        Paciente p2 = new Paciente(2, "José Rodrigues", "052.118.171-25", "(62) 99141-6740", "07/08/1971");
 
         Enfermeiro enfermeiro1 = new Enfermeiro(1, "Fernanda Costa", "999.888.777-66", "(62) 99555-6666", "ENF-101", "Matutino", "COREN-GO 12345");
         Medico medico1 = new Medico(2, "Dr. Roberto Alves", "444.333.222-11", "(62) 99777-8888", "MED-202", "Vespertino", "CRM-GO 9876", "Clínica Geral");
@@ -43,7 +43,7 @@ public class Main {
         clinica.agendarConsulta(c3Conflito); // tem que bloquear aqui
 
         System.out.println("\n=========================================");
-        System.out.println("3. REMARCAÇÃO, CANCELAMENTO E INVARIANTES");
+        System.out.println("3. REMARCAÇÃO e CANCELAMENTO ");
         System.out.println("=========================================");
 
         //remarca a consulta 2 para as 16:00
